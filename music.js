@@ -11,22 +11,22 @@ let current = 0;
 
 const songs = [
   {
-    title: "Match Lofi",
+    title: "Raindrop",
     genre: "Chill",
-    cover: "matcha.png",
-    file: "matcha.mp3"
+    cover: "lake.gif",
+    file: "raindrop.mp3"
   },
   {
-    title: "Sakura Lofi",
+    title: "Koiwave",
     genre: "Chill",
-    cover: "sakura.png",
-    file: "sakura.mp3"
+    cover: "koi.gif",
+    file: "koi.mp3"
   },
   {
-    title: "Dango Lofi",
+    title: "Deepflow",
     genre: "Chill",
-    cover: "dango.png",
-    file: "dango.mp3"
+    cover: "sea.gif",
+    file: "sea.mp3"
   }
 ];
 
