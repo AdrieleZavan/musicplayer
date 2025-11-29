@@ -1,5 +1,5 @@
 body {
-  background: #faeee3;
+  background: #e8fdea;
   font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
@@ -7,7 +7,6 @@ body {
   height: 100vh;
   margin: 0;
 }
-
 
 #cover {
   width: 180px;
@@ -21,13 +20,13 @@ body {
   font-weight: bold;
 }
 
-
 #genre {
   margin: 1px;
   color: #294a3b;
   font-weight: bold;
 }
 
+/* Barra de progresso */
 div > div:first-of-type {
   position: relative;
   background: #a8f5cb;
@@ -36,8 +35,6 @@ div > div:first-of-type {
   border-radius: 3px;
   margin: 15px auto;
 }
-
-
 
 #progressThumb {
   position: absolute;
@@ -50,28 +47,13 @@ div > div:first-of-type {
   transform: none;
 }
 
-button,
-#playBtn {
-
-  margin: 10px 5px 0 5px;
-  background: #bdf1cf;
-  border: 2px solid #8bbe96;
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 16px;
-  color: #fcfcfc;
-  cursor: pointer;
-  transition: 0.2s;
- 
-}
-
 
 .controls {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px; 
-  margin-top: 10px;
+  justify-content: center;   
+  align-items: center;       
+  gap: 15px;                
+  margin-top: 15px;
 }
 
 .player-btn {
@@ -79,30 +61,66 @@ button,
   height: 40px;
   background: #bdf1cf;
   border: 2px solid #8bbe96;
-  border-radius: 10px;
+  border-radius: 10px;      
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-sizing: border-box;
   transition: 0.2s;
 }
 
+.player-btn i {
+  color: white;
+  font-size: 18px;
+}
+
+.player-btn:hover {
+  transform: scale(1.1);
+}
+
+
 #playBtn {
-  width: 30px; 
-  height: 30px;
+  width: 55px;   
+  height: 55px;  
   background: #bdf1cf;
   border: 2px solid #8bbe96;
-  border-radius: 10px;
+  border-radius: 10px;   
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  object-fit: contain;
   transition: 0.2s;
-  padding: 10px;
+}
+
+#playBtn i {
+  color: white;
+  font-size: 24px; 
 }
 
 #playBtn:hover {
   transform: scale(1.1);
+}
+
+.volume-controls {
+  display: flex;
+  justify-content: center;   
+  align-items: center;       
+  gap: 10px;                 
+  margin-top: 25px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#volumeSlider {
+  cursor: pointer;
+  accent-color: #8bbe96;
+  width: 120px;
+}
+
+#volumeIcon {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #203c2f;
 }

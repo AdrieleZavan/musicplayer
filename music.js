@@ -2,32 +2,18 @@ const titleEl = document.getElementById("title");
 const genreEl = document.getElementById("genre");
 const coverEl = document.getElementById("cover");
 const audioEl = document.getElementById("audio");
-const playIcon = document.getElementById("playBtn");
-
+const playBtn = document.getElementById("playBtn");
 const progressBar = document.getElementById("progressBar");
 const progressThumb = document.getElementById("progressThumb");
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeIcon = document.getElementById("volumeIcon");
 
 let current = 0;
 
 const songs = [
-  {
-    title: "Raindrop",
-    genre: "Chill",
-    cover: "lake.gif",
-    file: "raindrop.mp3"
-  },
-  {
-    title: "Koiwave",
-    genre: "Chill",
-    cover: "koi.gif",
-    file: "koi.mp3"
-  },
-  {
-    title: "Deepflow",
-    genre: "Chill",
-    cover: "sea.gif",
-    file: "sea.mp3"
-  }
+  { title: "Raindrop", genre: "Chill", cover: "img/lake.gif", file: "songs/raindrop.mp3" },
+  { title: "Koiwave", genre: "Chill", cover: "img/koi.gif", file: "songs/koi.mp3" },
+  { title: "Deepflow", genre: "Chill", cover: "img/sea.gif", file: "songs/sea.mp3" }
 ];
 
 function loadSong(index) {
@@ -36,9 +22,37 @@ function loadSong(index) {
   genreEl.textContent = song.genre;
   coverEl.src = song.cover;
   audioEl.src = song.file;
+  audioEl.volume = volumeSlider.value;
+  updateVolumeIcon();
 }
 
-playIcon.addEventListener("click", () => {
+function updatePlayIcon() {
+  const icon = playBtn.querySelector("i");
+  if (audioEl.paused) {
+    icon.className = "fas fa-play";
+  } else {
+    icon.className = "fas fa-pause";
+  }
+}
+
+function updateVolumeIcon() {
+  if (audioEl.volume == 0) {
+    volumeIcon.className = "fas fa-volume-mute";
+  } else if (audioEl.volume > 0 && audioEl.volume <= 0.3) {
+    volumeIcon.className = "fas fa-volume-down"; 
+  } else if (audioEl.volume > 0.3 && audioEl.volume <= 0.7) {
+    volumeIcon.className = "fas fa-volume-up"; 
+  } else {
+    volumeIcon.className = "fas fa-volume-up"; 
+  }
+}
+
+volumeSlider.addEventListener("input", () => {
+  audioEl.volume = volumeSlider.value;
+  updateVolumeIcon();
+});
+
+playBtn.addEventListener("click", () => {
   if (audioEl.paused) {
     audioEl.play();
   } else {
@@ -67,14 +81,4 @@ audioEl.addEventListener("timeupdate", () => {
   progressThumb.style.left = percent + "%";
 });
 
-function updatePlayIcon() {
-  if (audioEl.paused) {
-    playIcon.src = "playbtn.png";
-  } else {
-    playIcon.src = "pause.png";
-  }
-}
-
 loadSong(current);
-
-
